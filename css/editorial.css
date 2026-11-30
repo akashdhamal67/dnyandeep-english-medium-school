@@ -834,22 +834,22 @@ main > section:first-child {
   opacity: 0;
 }
 
-/* Hero Left-to-Right Dark Brown Overlay for Optimal Content Legibility */
+/* Hero Left-to-Right Dark Brown Overlay for Optimal Content Legibility (High Contrast for Ceremony Video) */
 .hero-overlay-gradient {
   position: absolute;
   inset: 0;
   background: 
     linear-gradient(
       90deg, 
-      var(--hero-overlay-left, rgba(30, 14, 8, 0.88)) 0%, 
-      var(--hero-overlay-mid, rgba(30, 14, 8, 0.68)) 40%, 
-      var(--hero-overlay-mid2, rgba(30, 14, 8, 0.35)) 70%, 
-      var(--hero-overlay-right, rgba(30, 14, 8, 0.15)) 100%
+      var(--hero-overlay-left, rgba(30, 14, 8, 0.92)) 0%, 
+      var(--hero-overlay-mid, rgba(30, 14, 8, 0.78)) 38%, 
+      var(--hero-overlay-mid2, rgba(30, 14, 8, 0.42)) 68%, 
+      var(--hero-overlay-right, rgba(30, 14, 8, 0.18)) 100%
     ),
     linear-gradient(
       180deg, 
-      transparent 80%, 
-      var(--hero-overlay-bottom, rgba(30, 14, 8, 0.35)) 100%
+      transparent 75%, 
+      var(--hero-overlay-bottom, rgba(30, 14, 8, 0.45)) 100%
     );
   z-index: 2;
 }
@@ -951,11 +951,11 @@ main > section:first-child {
   margin-top: 0.75rem;
   margin-bottom: 1.25rem;
   letter-spacing: -0.01em;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 4px 24px rgba(0, 0, 0, 0.50);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.70), 0 4px 28px rgba(0, 0, 0, 0.75);
 }
 
 .hero-display-doon {
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 4px 24px rgba(0, 0, 0, 0.50);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.70), 0 4px 28px rgba(0, 0, 0, 0.75);
 }
 
 .hero-content-doon p {
@@ -965,11 +965,11 @@ main > section:first-child {
   line-height: 1.65;
   color: #FFFFFF;
   max-width: 580px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 4px 24px rgba(0, 0, 0, 0.50);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.70), 0 4px 28px rgba(0, 0, 0, 0.75);
 }
 
 .hero-identity-badge {
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 4px 24px rgba(0, 0, 0, 0.50);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.70), 0 4px 28px rgba(0, 0, 0, 0.75);
 }
 
 /* --- The Doon Notice & Announcements Strip --- */
