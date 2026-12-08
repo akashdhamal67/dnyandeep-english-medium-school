@@ -17,14 +17,14 @@
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   background-color: var(--page-bg);
   color: var(--body-text);
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .font-serif {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* Subtle Plaid Pattern Motif */
@@ -217,8 +217,8 @@ html.dark .header-nav .nav-link.active::after {
 }
 
 .hero-headline {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 600;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700;
   font-size: clamp(2rem, min(3.8vw, 6vh), 3.4rem);
   line-height: 1.1;
   letter-spacing: -0.01em;
