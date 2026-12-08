@@ -1142,22 +1142,18 @@ main>section:first-child {
   }
 }
 
-/* Staggered 3-Photo Infrastructure Filmstrip (Varied Proportions) */
+/* Uniform 3-Photo Infrastructure Row */
 .infra-filmstrip {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 2.25rem;
 }
 
 @media (min-width: 900px) {
   .infra-filmstrip {
-    grid-template-columns: 1.15fr 1fr 0.9fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.25rem;
     align-items: start;
-  }
-
-  .infra-filmstrip>figure:nth-child(2) {
-    margin-top: 2.75rem;
   }
 }
 
