@@ -840,10 +840,10 @@ main>section:first-child {
 .hero-display-hero {
   font-family: var(--font-heading);
   font-size: clamp(27px, 2.75vw, 40px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.14;
-  letter-spacing: -0.028em;
-  color: var(--primary-deep);
+  letter-spacing: -0.025em;
+  color: var(--primary);
   text-wrap: balance;
 }
 
