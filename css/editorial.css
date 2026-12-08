@@ -839,11 +839,11 @@ main>section:first-child {
 
 .hero-display-hero {
   font-family: var(--font-heading);
-  font-size: clamp(27px, 2.75vw, 40px);
-  font-weight: 600;
-  line-height: 1.14;
-  letter-spacing: -0.025em;
-  color: var(--primary);
+  font-size: clamp(24px, 2.35vw, 35px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--primary-soft);
   text-wrap: balance;
 }
 
