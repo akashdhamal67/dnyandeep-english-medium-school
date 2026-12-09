@@ -1676,17 +1676,31 @@ main>section:first-child {
 /* --- Institutional Footer (Orange Retained Exclusively Here) --- */
 .doon-footer {
   background-color: var(--footer-bg);
-  color: #18181B;
-  border-top: 3px solid var(--footer-accent);
+  color: #2A1710;
+  border-top: 2px solid #2A1710;
   padding-top: 3rem !important;
   padding-bottom: 1.5rem !important;
+}
+
+.doon-footer p {
+  color: #2A1710 !important;
+  opacity: 1;
+}
+
+.footer-brand-title {
+  color: #1F1008 !important;
+  font-weight: 600 !important;
+}
+
+.footer-brand-subtitle {
+  color: #2A1710 !important;
 }
 
 .footer-column-heading {
   font-family: var(--font-heading);
   font-size: 1.125rem;
   font-weight: 600;
-  color: #18181B !important;
+  color: #1F1008 !important;
   margin-bottom: 0.85rem;
 }
 
@@ -1698,28 +1712,50 @@ main>section:first-child {
 }
 
 .footer-nav-link {
-  font-size: 0.8125rem;
-  color: #18181B !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #2A1710 !important;
   display: inline-flex;
   align-items: center;
+  text-underline-offset: 4px;
+}
+
+.footer-nav-link svg,
+.footer-nav-link i {
+  color: currentColor !important;
+}
+
+.footer-nav-link.active,
+.footer-nav-link[aria-current="page"] {
+  color: #1F1008 !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
 }
 
 .footer-nav-link:hover {
-  color: var(--footer-accent) !important;
-  text-decoration: underline;
+  color: #000000 !important;
+  text-decoration: underline !important;
   transform: translateX(2px);
 }
 
 .footer-contact-item {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.6;
-  color: #18181B;
+  color: #2A1710 !important;
+}
+
+.footer-office-hours {
+  color: #2A1710 !important;
+  font-weight: 500;
 }
 
 .footer-contact-phone,
 .footer-contact-link {
-  color: #18181B !important;
+  color: #2A1710 !important;
+  font-weight: 500;
+  text-underline-offset: 3px;
 }
 
 .footer-contact-phone {
@@ -1729,22 +1765,29 @@ main>section:first-child {
 
 .footer-contact-phone:hover,
 .footer-contact-link:hover {
-  color: var(--footer-accent) !important;
-  text-decoration: underline;
+  color: #000000 !important;
+  text-decoration: underline !important;
 }
 
 .footer-directions-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #18181B !important;
+  color: #1F1008 !important;
   margin-top: 0.35rem;
+  text-underline-offset: 3px;
+}
+
+.footer-directions-btn svg,
+.footer-directions-btn i {
+  color: currentColor !important;
 }
 
 .footer-directions-btn:hover {
-  color: var(--footer-accent) !important;
+  color: #000000 !important;
+  text-decoration: underline !important;
 }
 
 .footer-social-icon {
@@ -1753,20 +1796,22 @@ main>section:first-child {
   justify-content: center;
   width: 36px;
   height: 36px;
-  background-color: rgba(24, 24, 27, 0.08);
-  color: #18181B;
-  border: 1px solid rgba(24, 24, 27, 0.25);
+  background-color: #2A1710;
+  color: #F5C77E;
+  border: 1.5px solid #1F1008;
+  transition: var(--transition-smooth);
 }
 
 .footer-social-icon svg {
   width: 18px;
   height: 18px;
-  color: #18181B;
+  color: #F5C77E;
 }
 
 .footer-social-icon:hover {
-  background-color: var(--footer-accent);
-  border-color: var(--footer-accent);
+  background-color: #4A2C22;
+  border-color: #1F1008;
+  color: #FFFFFF;
 }
 
 .footer-social-icon:hover svg {
@@ -1774,20 +1819,36 @@ main>section:first-child {
 }
 
 .footer-bottom-strip {
-  border-top: 1px solid rgba(24, 24, 27, 0.18);
+  border-top: 1px solid rgba(31, 16, 8, 0.35);
   margin-top: 2.25rem;
   padding-top: 1.15rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  color: #27272A;
+  color: #2A1710 !important;
+}
+
+.footer-bottom-strip p,
+.footer-bottom-strip span,
+.footer-bottom-strip div {
+  font-size: 0.875rem !important;
+  color: #2A1710 !important;
 }
 
 .footer-bottom-strip a {
-  color: #18181B !important;
+  font-size: 0.875rem !important;
+  font-weight: 500;
+  color: #2A1710 !important;
+  text-underline-offset: 3px;
 }
 
 .footer-bottom-strip a:hover {
-  color: var(--footer-accent) !important;
+  color: #000000 !important;
+  text-decoration: underline !important;
+}
+
+.doon-footer a:focus-visible {
+  outline: 2px solid #1F1008;
+  outline-offset: 3px;
 }
 
 /* --- Mobile Bottom Quick-Access Bar --- */

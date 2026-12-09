@@ -443,4 +443,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // 8. Footer Active Page Link Highlight
+  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.doon-footer .footer-nav-link').forEach((link) => {
+    const href = link.getAttribute('href');
+    if (href && href === currentFile) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+  });
 });
