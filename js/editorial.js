@@ -113,19 +113,20 @@ document.addEventListener('DOMContentLoaded', () => {
     observeElements.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. Hero Video Autoplay, Muted Loop & Bottom-Right Pause/Play Control
+  // 4. Hero Video User-Controlled Click-to-Play (No Autoplay, Poster Reset on End)
   const heroVideo = document.getElementById('hero-bg-video');
   const heroSection = document.getElementById('hero-section');
+  const heroPlayOverlay = document.getElementById('hero-play-overlay');
   const heroToggleBtn = document.getElementById('hero-video-toggle');
   const heroToggleLabel = document.getElementById('hero-video-toggle-label');
 
   if (heroVideo) {
-    let userPaused = false;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    heroVideo.muted = true;
-    heroVideo.loop = true;
+    heroVideo.autoplay = false;
+    heroVideo.loop = false;
     heroVideo.controls = false;
+    if (!heroVideo.paused) {
+      heroVideo.pause();
+    }
 
     const updatePoster = () => {
       const isMobile = window.innerWidth < 768;
@@ -137,74 +138,93 @@ document.addEventListener('DOMContentLoaded', () => {
     updatePoster();
     window.addEventListener('resize', updatePoster, { passive: true });
 
-    const syncToggleUi = (playing) => {
-      if (!heroToggleBtn || !heroToggleLabel) return;
-      heroToggleLabel.textContent = playing ? 'Pause' : 'Play';
-      heroToggleBtn.setAttribute('aria-label', playing ? 'Pause campus video' : 'Play campus video');
-      const existingIcon = heroToggleBtn.querySelector('svg, [data-lucide]');
-      if (existingIcon) {
-        const iconNode = document.createElement('i');
-        iconNode.setAttribute('data-lucide', playing ? 'pause' : 'play');
-        iconNode.className = 'w-3.5 h-3.5';
-        existingIcon.replaceWith(iconNode);
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
+    const syncPlaybackUi = (playing) => {
+      if (heroPlayOverlay) {
+        heroPlayOverlay.classList.toggle('is-hidden', playing);
+      }
+      if (heroToggleBtn && heroToggleLabel) {
+        heroToggleLabel.textContent = playing ? 'Pause' : 'Play';
+        heroToggleBtn.setAttribute('aria-label', playing ? 'Pause campus video' : 'Play campus video');
+        const existingIcon = heroToggleBtn.querySelector('svg, [data-lucide]');
+        if (existingIcon) {
+          const iconNode = document.createElement('i');
+          iconNode.setAttribute('data-lucide', playing ? 'pause' : 'play');
+          iconNode.className = 'w-3.5 h-3.5';
+          existingIcon.replaceWith(iconNode);
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
         }
       }
     };
 
-    heroVideo.addEventListener('playing', () => syncToggleUi(true));
-    heroVideo.addEventListener('pause', () => syncToggleUi(false));
+    syncPlaybackUi(false);
 
-    if (!prefersReducedMotion) {
+    const startUserPlayback = () => {
+      heroVideo.muted = false;
       const playPromise = heroVideo.play();
       if (playPromise !== undefined) {
         playPromise
-          .then(() => syncToggleUi(true))
-          .catch(() => syncToggleUi(false));
+          .then(() => syncPlaybackUi(true))
+          .catch(() => {
+            heroVideo.muted = true;
+            heroVideo.play().then(() => syncPlaybackUi(true)).catch(() => syncPlaybackUi(false));
+          });
+      } else {
+        syncPlaybackUi(true);
       }
-    } else {
-      heroVideo.pause();
-      syncToggleUi(false);
+    };
+
+    const toggleUserPlayback = () => {
+      if (heroVideo.paused) {
+        startUserPlayback();
+      } else {
+        heroVideo.pause();
+        syncPlaybackUi(false);
+      }
+    };
+
+    if (heroPlayOverlay) {
+      heroPlayOverlay.addEventListener('click', startUserPlayback);
     }
 
     if (heroToggleBtn) {
-      heroToggleBtn.addEventListener('click', () => {
-        if (heroVideo.paused) {
-          userPaused = false;
-          heroVideo.play().catch(() => {});
-        } else {
-          userPaused = true;
-          heroVideo.pause();
-        }
-      });
+      heroToggleBtn.addEventListener('click', toggleUserPlayback);
     }
 
+    heroVideo.addEventListener('playing', () => syncPlaybackUi(true));
+    heroVideo.addEventListener('pause', () => {
+      if (!heroVideo.seeking) {
+        syncPlaybackUi(false);
+      }
+    });
+
+    // When video finishes, return cleanly to paused poster state with centre Play button
+    heroVideo.addEventListener('ended', () => {
+      heroVideo.pause();
+      heroVideo.currentTime = 0;
+      heroVideo.load();
+      syncPlaybackUi(false);
+    });
+
+    // Pause only if currently playing when scrolling offscreen or hiding tab (never auto-play)
     if ('IntersectionObserver' in window && heroSection) {
       const heroObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              if (heroVideo.paused && !userPaused && !prefersReducedMotion) {
-                heroVideo.play().catch(() => {});
-              }
-            } else if (!heroVideo.paused) {
+            if (!entry.isIntersecting && !heroVideo.paused) {
               heroVideo.pause();
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.08 }
       );
       heroObserver.observe(heroSection);
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        if (!heroVideo.paused) heroVideo.pause();
-      } else if (!userPaused && !prefersReducedMotion) {
-        if (!heroSection || heroSection.getBoundingClientRect().bottom > 0) {
-          heroVideo.play().catch(() => {});
-        }
+      if (document.hidden && !heroVideo.paused) {
+        heroVideo.pause();
       }
     });
   }

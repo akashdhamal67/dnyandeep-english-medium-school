@@ -336,6 +336,58 @@ h3.font-editorial-serif {
   border-bottom-color: var(--border-strong);
 }
 
+/* Home Page Navbar: Transparent overlaid on hero, solid white with dark brown text on scroll */
+.home-page .site-header-doon {
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, rgba(20, 10, 6, 0.55) 0%, rgba(20, 10, 6, 0.2) 70%, transparent 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  margin-bottom: calc(-1 * clamp(66px, 5.8vw, 80px));
+}
+
+.home-page .site-header-doon:not(.scrolled) .brand-title-doon,
+.home-page .site-header-doon:not(.scrolled) .brand-subtitle-doon,
+.home-page .site-header-doon:not(.scrolled) .nav-link-doon {
+  color: #FFFFFF;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.home-page .site-header-doon:not(.scrolled) .nav-link-doon::after {
+  background-color: #FFFFFF;
+}
+
+.home-page .site-header-doon:not(.scrolled) .brand-crest-frame {
+  background-color: rgba(255, 255, 255, 0.94);
+  padding: 3px 6px;
+}
+
+.home-page .site-header-doon:not(.scrolled) .btn-header-menu {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.55);
+  background-color: rgba(30, 15, 10, 0.28);
+}
+
+.home-page .site-header-doon:not(.scrolled) .btn-header-menu:hover {
+  background-color: var(--cta-brown);
+  border-color: var(--cta-brown);
+  color: #FFFFFF;
+}
+
+.home-page .site-header-doon.scrolled {
+  background-color: rgba(255, 255, 255, 0.98);
+  background-image: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom-color: var(--border-strong);
+}
+
+@media (max-width: 599px) {
+  .home-page .site-header-doon {
+    margin-bottom: -64px;
+  }
+}
+
 .site-header-row {
   display: flex;
   align-items: center;
@@ -807,21 +859,21 @@ main>section:first-child {
 }
 
 /* ==========================================================================
-   FULL-SCREEN CINEMA HERO (AUTOPLAYING BACKGROUND VIDEO + OVERLAY TYPOGRAPHY)
-   - Viewport fill: height calc(100vh - navbar height), min-height 600px
-   - Slight scale-up to crop bottom-right watermark cleanly inside overflow
+   FULL-SCREEN CINEMA HERO (PAUSED POSTER CLICK-TO-PLAY + OVERLAY TYPOGRAPHY)
+   - Viewport fill: height calc(100vh - utility bar height), min-height 600px
+   - Slight scale-up (1.08) + corner vignette to crop/hide bottom-right "RK" watermark
    - Dark espresso gradient overlay for crisp white text legibility
    ========================================================================== */
 .hero-editorial-section {
   position: relative;
   width: 100%;
-  height: calc(100vh - clamp(98px, calc(34px + 5.8vw), 114px));
+  height: calc(100vh - 34px);
   min-height: 600px;
   background-color: #1E0F0A;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: space-between;
 }
 
 .hero-backdrop-video {
@@ -842,32 +894,89 @@ main>section:first-child {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(30, 15, 10, 0.75) 0%,
-    rgba(30, 15, 10, 0.35) 50%,
-    rgba(30, 15, 10, 0.15) 100%
-  );
+  background:
+    radial-gradient(ellipse 300px 150px at 96% 94%, rgba(30, 15, 10, 0.78) 0%, transparent 100%),
+    linear-gradient(
+      to top,
+      rgba(30, 15, 10, 0.85) 0%,
+      rgba(30, 15, 10, 0.55) 40%,
+      rgba(30, 15, 10, 0.15) 75%,
+      transparent 100%
+    );
+}
+
+/* Centered Play Button Slot (keeps 80-90px play circle cleanly clear of navbar and bottom copy) */
+.hero-play-slot {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: clamp(64px, 6vw, 84px);
+  pointer-events: none;
+}
+
+.hero-center-play-btn {
+  pointer-events: auto;
+  width: clamp(76px, 5.8vw, 88px);
+  height: clamp(76px, 5.8vw, 88px);
+  border-radius: 9999px;
+  background-color: rgba(36, 20, 13, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 2px solid #D4AF37;
+  color: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, opacity 0.3s ease;
+}
+
+.hero-center-play-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(2px);
+}
+
+.hero-center-play-btn:hover {
+  background-color: var(--cta-brown);
+  border-color: #E8CA68;
+  transform: scale(1.07);
+}
+
+.hero-center-play-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+.hero-center-play-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
 }
 
 .hero-overlay-content {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: clamp(4.5rem, 10vh, 7.5rem) 0 clamp(1.75rem, 4vw, 3.25rem);
+  padding: 0 0 clamp(1.5rem, 3.8vw, 3rem);
 }
 
 .hero-overlay-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
+  gap: 1.5rem;
   align-items: end;
 }
 
 @media (min-width: 960px) {
   .hero-overlay-grid {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 3rem;
+    gap: 2.5rem;
     align-items: end;
   }
 }
@@ -897,7 +1006,7 @@ main>section:first-child {
 
 .hero-display-hero {
   font-family: var(--font-heading);
-  font-size: clamp(30px, 3.3vw, 48px);
+  font-size: clamp(28px, 3.2vw, 48px);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.028em;
@@ -906,6 +1015,7 @@ main>section:first-child {
 }
 
 .hero-editorial-lead {
+  max-width: 600px;
   font-size: clamp(14.5px, 1vw, 16px);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.85);
@@ -918,8 +1028,16 @@ main>section:first-child {
   gap: 0.875rem 1.5rem;
 }
 
-.hero-cta-btn {
-  border-color: rgba(255, 255, 255, 0.25) !important;
+.hero-cta-white {
+  background-color: #FFFFFF !important;
+  color: var(--cta-brown) !important;
+  border-color: #FFFFFF !important;
+}
+
+.hero-cta-white:hover {
+  background-color: var(--cta-brown) !important;
+  color: #FFFFFF !important;
+  border-color: var(--cta-brown) !important;
 }
 
 .hero-text-link {
@@ -950,12 +1068,12 @@ main>section:first-child {
   border-bottom-color: #E5E5E0;
 }
 
+/* Bottom-Right Controls Area (Single-line caption + aligned PAUSE/PLAY & Legacy scroll cue) */
 .hero-overlay-right {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.85rem;
-  max-width: 280px;
+  gap: 0.55rem;
 }
 
 @media (min-width: 960px) {
@@ -965,46 +1083,19 @@ main>section:first-child {
   }
 }
 
-.hero-film-meta {
-  border-left: 2px solid rgba(255, 255, 255, 0.65);
-  padding-left: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-@media (min-width: 960px) {
-  .hero-film-meta {
-    border-left: none;
-    border-right: 2px solid rgba(255, 255, 255, 0.65);
-    padding-left: 0;
-    padding-right: 0.85rem;
-  }
-}
-
-.hero-film-kicker {
-  font-size: 10.5px;
+.hero-film-caption-line {
+  font-size: 11px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.hero-film-title {
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-style: normal;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.82);
-  line-height: 1.45;
-  letter-spacing: -0.004em;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
 }
 
 .hero-film-controls {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding-top: 0.25rem;
+  gap: 1.15rem;
 }
 
 .hero-video-toggle-minimal {
@@ -1012,16 +1103,16 @@ main>section:first-child {
   align-items: center;
   gap: 0.45rem;
   min-height: 38px;
-  padding: 0.4rem 0.85rem;
+  padding: 0.4rem 0.9rem;
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: #FFFFFF;
-  background-color: rgba(30, 15, 10, 0.45);
+  background-color: rgba(30, 15, 10, 0.5);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   cursor: pointer;
   transition: var(--transition-smooth);
 }
@@ -1047,20 +1138,93 @@ main>section:first-child {
   color: #E5E5E0;
 }
 
-@media (max-width: 767px) {
-  .hero-editorial-section {
-    height: calc(100svh - 96px);
-    min-height: 600px;
+/* Staggered Load Fade-Up & Gentle Scroll Arrow Bounce */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroArrowBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.hero-anim-1 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.hero-anim-2 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.hero-anim-3 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.hero-anim-4 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both;
+}
+
+.hero-arrow-bounce {
+  animation: heroArrowBounce 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim-1,
+  .hero-anim-2,
+  .hero-anim-3,
+  .hero-anim-4,
+  .hero-arrow-bounce {
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 760px) {
+  .hero-play-slot {
+    padding-top: 64px;
   }
 
   .hero-overlay-content {
-    padding: 4.5rem 0 1.75rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-display-hero {
+    font-size: clamp(26px, 2.9vw, 38px);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-editorial-section {
+    height: calc(100svh - 32px);
+    min-height: 600px;
+  }
+
+  .hero-play-slot {
+    padding-top: 64px;
+    padding-bottom: 0.75rem;
+  }
+
+  .hero-overlay-content {
+    padding: 0 0 1.5rem;
+  }
+
+  .hero-overlay-grid {
+    gap: 1.15rem;
   }
 
   .hero-overlay-right {
     width: 100%;
-    max-width: 100%;
-    padding-top: 0.9rem;
+    padding-top: 0.85rem;
     border-top: 1px solid rgba(255, 255, 255, 0.18);
   }
 

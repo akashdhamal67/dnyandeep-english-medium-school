@@ -37,10 +37,10 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="css/editorial.css?v=76">
+  <link rel="stylesheet" href="css/editorial.css?v=77">
 </head>
 
-<body class="bg-[#F7F7F8] text-[#18181B]">
+<body class="home-page bg-[#F7F7F8] text-[#18181B]">
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -218,11 +218,11 @@
 
     <!-- ==========================================
          HERO: FULL-SCREEN CINEMA PRESENTATION
-         Autoplaying full-cover campus video + bottom-left editorial copy + bottom-right controls
+         Paused poster on load + centred play button + bottom-left copy + bottom-right controls
          ========================================== -->
     <section class="hero-editorial-section" id="hero-section">
 
-      <video id="hero-bg-video" class="hero-backdrop-video" autoplay muted loop playsinline preload="auto"
+      <video id="hero-bg-video" class="hero-backdrop-video" playsinline preload="metadata"
         poster="images/hero-poster.jpg"
         aria-label="Opening ceremony and campus life at Dnyandeep English Medium School">
         <source src="videos/hero-ceremony-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
@@ -232,23 +232,34 @@
 
       <div class="hero-video-overlay" aria-hidden="true"></div>
 
+      <div class="hero-play-slot">
+        <button id="hero-play-overlay" type="button" class="hero-center-play-btn"
+          aria-label="Play campus opening ceremony video">
+          <span class="hero-center-play-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
       <div class="hero-overlay-content">
         <div class="container-doon">
           <div class="hero-overlay-grid">
 
             <div class="hero-overlay-left space-y-4">
-              <span class="hero-heritage-stamp">
+              <span class="hero-heritage-stamp hero-anim-1">
                 Est. 1944 &middot; Manjari Khurd, Pune
               </span>
-              <h1 class="hero-display-hero">
+              <h1 class="hero-display-hero hero-anim-2">
                 Knowledge that illuminates.<br>Discipline that endures.
               </h1>
-              <p class="hero-editorial-lead">
+              <p class="hero-editorial-lead hero-anim-3">
                 Dnyandeep English Medium School &amp; Jr. College nurtures disciplined, confident learners from
                 Pre-Primary and Primary through Secondary SSC and Junior College.
               </p>
-              <div class="hero-editorial-actions pt-1">
-                <a href="admission-enquiry.html" class="btn-doon btn-doon-gold hero-cta-btn" aria-label="Admissions Enquiry">
+              <div class="hero-editorial-actions pt-1 hero-anim-4">
+                <a href="admission-enquiry.html" class="btn-doon hero-cta-white" aria-label="Admissions Enquiry">
                   <span>Admissions Enquiry</span>
                   <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </a>
@@ -260,21 +271,16 @@
             </div>
 
             <div class="hero-overlay-right">
-              <div class="hero-film-meta">
-                <span class="hero-film-kicker">Campus Film</span>
-                <p class="hero-film-title">
-                  Opening ceremony, faculty, and students gathered at Manjari Khurd.
-                </p>
-              </div>
+              <span class="hero-film-caption-line">Campus Film &middot; Opening Ceremony</span>
               <div class="hero-film-controls">
                 <button id="hero-video-toggle" type="button" class="hero-video-toggle-minimal"
-                  aria-label="Pause campus video">
-                  <i data-lucide="pause" class="w-3.5 h-3.5"></i>
-                  <span id="hero-video-toggle-label">Pause</span>
+                  aria-label="Play campus video">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                  <span id="hero-video-toggle-label">Play</span>
                 </button>
                 <a href="#heritage" class="hero-scroll-cue">
                   <span>1944 Legacy</span>
-                  <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                  <i data-lucide="arrow-down" class="w-3.5 h-3.5 hero-arrow-bounce"></i>
                 </a>
               </div>
             </div>
@@ -1056,7 +1062,7 @@
     </a>
   </nav>
 
-  <script src="js/editorial.js?v=65"></script>
+  <script src="js/editorial.js?v=66"></script>
   <script>
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       lucide.createIcons();
