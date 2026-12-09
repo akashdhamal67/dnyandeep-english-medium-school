@@ -37,7 +37,7 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="css/editorial.css?v=74">
+  <link rel="stylesheet" href="css/editorial.css?v=75">
 </head>
 
 <body class="bg-[#F7F7F8] text-[#18181B]">
@@ -263,13 +263,21 @@
           <div class="hero-cinema-grid">
 
             <div class="hero-cinema-stage">
-              <video id="hero-bg-video" class="hero-backdrop-video" autoplay muted loop playsinline preload="auto"
+              <video id="hero-bg-video" class="hero-backdrop-video" playsinline preload="metadata"
                 poster="images/hero-poster.jpg"
                 aria-label="Opening ceremony and campus life at Dnyandeep English Medium School">
                 <source src="videos/hero-ceremony-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
                 <source src="videos/hero-ceremony.webm" type="video/webm">
                 <source src="videos/hero-ceremony.mp4" type="video/mp4">
               </video>
+              <button id="hero-play-overlay" type="button" class="hero-center-play-btn"
+                aria-label="Play campus opening ceremony video">
+                <span class="hero-center-play-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                </span>
+              </button>
             </div>
 
             <div class="hero-film-rail">
@@ -1065,7 +1073,7 @@
     </a>
   </nav>
 
-  <script src="js/editorial.js?v=62"></script>
+  <script src="js/editorial.js?v=63"></script>
   <script>
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       lucide.createIcons();

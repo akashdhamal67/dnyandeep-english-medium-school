@@ -113,15 +113,17 @@ document.addEventListener('DOMContentLoaded', () => {
     observeElements.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. Hero Video Playback & Corner Control
+  // 4. Hero Video User-Controlled Click-to-Play (No Autoplay)
   const heroVideo = document.getElementById('hero-bg-video');
-  const heroSection = document.getElementById('hero-section');
-  const heroToggleBtn = document.getElementById('hero-video-toggle');
-  const heroToggleLabel = document.getElementById('hero-video-toggle-label');
+  const heroPlayOverlay = document.getElementById('hero-play-overlay');
 
   if (heroVideo) {
-    let userPaused = false;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    heroVideo.autoplay = false;
+    heroVideo.loop = false;
+    heroVideo.controls = false;
+    if (!heroVideo.paused) {
+      heroVideo.pause();
+    }
 
     const updatePoster = () => {
       const isMobile = window.innerWidth < 768;
@@ -131,80 +133,53 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
     updatePoster();
+    window.addEventListener('resize', updatePoster, { passive: true });
 
-    const markVideoPlaying = () => heroVideo.classList.add('is-playing');
-
-    const syncToggleUi = (playing) => {
-      if (!heroToggleBtn || !heroToggleLabel) return;
-      heroToggleLabel.textContent = playing ? 'Pause' : 'Play';
-      heroToggleBtn.setAttribute('aria-label', playing ? 'Pause campus video' : 'Play campus video');
-      const iconEl = heroToggleBtn.querySelector('[data-lucide]');
-      if (iconEl) {
-        iconEl.setAttribute('data-lucide', playing ? 'pause' : 'play');
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-          window.lucide.createIcons();
-        }
+    const setPlayingUi = (isPlaying) => {
+      if (heroPlayOverlay) {
+        heroPlayOverlay.classList.toggle('is-hidden', isPlaying);
       }
     };
 
-    heroVideo.addEventListener('playing', () => {
-      markVideoPlaying();
-      syncToggleUi(true);
-    });
-    heroVideo.addEventListener('pause', () => syncToggleUi(false));
-    heroVideo.addEventListener('loadeddata', () => setTimeout(markVideoPlaying, 150), { once: true });
-
-    if (!prefersReducedMotion) {
-      heroVideo.muted = true;
+    const startUserPlayback = () => {
+      heroVideo.controls = true;
+      heroVideo.muted = false;
       const playPromise = heroVideo.play();
       if (playPromise !== undefined) {
-        playPromise.then(markVideoPlaying).catch(() => {
-          heroVideo.classList.add('is-playing');
-          syncToggleUi(false);
-        });
-      }
-    } else {
-      heroVideo.classList.add('is-playing');
-      syncToggleUi(false);
-    }
-
-    if (heroToggleBtn) {
-      heroToggleBtn.addEventListener('click', () => {
-        if (heroVideo.paused) {
-          userPaused = false;
-          heroVideo.play().catch(() => {});
-        } else {
-          userPaused = true;
-          heroVideo.pause();
-        }
-      });
-    }
-
-    if ('IntersectionObserver' in window && heroSection) {
-      const heroObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              if (heroVideo.paused && !userPaused && !prefersReducedMotion) {
-                heroVideo.play().catch(() => {});
-              }
-            } else if (!heroVideo.paused) {
-              heroVideo.pause();
-            }
+        playPromise
+          .then(() => setPlayingUi(true))
+          .catch(() => {
+            heroVideo.muted = true;
+            heroVideo.play().then(() => setPlayingUi(true)).catch(() => setPlayingUi(false));
           });
-        },
-        { threshold: 0.12 }
-      );
-      heroObserver.observe(heroSection);
+      } else {
+        setPlayingUi(true);
+      }
+    };
+
+    if (heroPlayOverlay) {
+      heroPlayOverlay.addEventListener('click', startUserPlayback);
     }
+
+    heroVideo.addEventListener('play', () => {
+      heroVideo.controls = true;
+      setPlayingUi(true);
+    });
+
+    heroVideo.addEventListener('playing', () => setPlayingUi(true));
+    heroVideo.addEventListener('pause', () => {
+      if (!heroVideo.seeking) {
+        setPlayingUi(false);
+      }
+    });
+    heroVideo.addEventListener('ended', () => {
+      heroVideo.controls = true;
+      setPlayingUi(false);
+    });
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        if (!heroVideo.paused) heroVideo.pause();
-      } else if (!userPaused && !prefersReducedMotion) {
-        if (!heroSection || heroSection.getBoundingClientRect().bottom > 0) {
-          heroVideo.play().catch(() => {});
-        }
+      if (document.hidden && !heroVideo.paused) {
+        heroVideo.pause();
       }
     });
   }
