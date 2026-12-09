@@ -116,8 +116,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Hero Video User-Controlled Click-to-Play (No Autoplay)
   const heroVideo = document.getElementById('hero-bg-video');
   const heroPlayOverlay = document.getElementById('hero-play-overlay');
+  const heroStage = heroVideo ? heroVideo.closest('.hero-cinema-stage') : null;
 
   if (heroVideo) {
+    let hideControlsTimer = null;
+    let suppressResumeUntil = 0;
+
     heroVideo.autoplay = false;
     heroVideo.loop = false;
     heroVideo.controls = false;
@@ -135,25 +139,49 @@ document.addEventListener('DOMContentLoaded', () => {
     updatePoster();
     window.addEventListener('resize', updatePoster, { passive: true });
 
-    const setPlayingUi = (isPlaying) => {
-      if (heroPlayOverlay) {
-        heroPlayOverlay.classList.toggle('is-hidden', isPlaying);
+    const clearHideTimer = () => {
+      if (hideControlsTimer) {
+        clearTimeout(hideControlsTimer);
+        hideControlsTimer = null;
       }
     };
 
+    const setOverlayHidden = (hidden) => {
+      if (heroPlayOverlay) {
+        heroPlayOverlay.classList.toggle('is-hidden', hidden);
+      }
+    };
+
+    const hidePausedControls = () => {
+      clearHideTimer();
+      heroVideo.controls = false;
+      setOverlayHidden(false);
+    };
+
+    const scheduleHidePausedControls = (delay = 2500) => {
+      clearHideTimer();
+      hideControlsTimer = setTimeout(() => {
+        if (heroVideo.paused && !heroVideo.seeking) {
+          hidePausedControls();
+        }
+      }, delay);
+    };
+
     const startUserPlayback = () => {
+      clearHideTimer();
+      suppressResumeUntil = 0;
       heroVideo.controls = true;
       heroVideo.muted = false;
       const playPromise = heroVideo.play();
       if (playPromise !== undefined) {
         playPromise
-          .then(() => setPlayingUi(true))
+          .then(() => setOverlayHidden(true))
           .catch(() => {
             heroVideo.muted = true;
-            heroVideo.play().then(() => setPlayingUi(true)).catch(() => setPlayingUi(false));
+            heroVideo.play().then(() => setOverlayHidden(true)).catch(() => hidePausedControls());
           });
       } else {
-        setPlayingUi(true);
+        setOverlayHidden(true);
       }
     };
 
@@ -161,20 +189,65 @@ document.addEventListener('DOMContentLoaded', () => {
       heroPlayOverlay.addEventListener('click', startUserPlayback);
     }
 
-    heroVideo.addEventListener('play', () => {
-      heroVideo.controls = true;
-      setPlayingUi(true);
-    });
+    // Intercept clicks on paused video outside the bottom control bar to dismiss controls instead of toggling play
+    heroVideo.addEventListener(
+      'click',
+      (e) => {
+        if (!heroVideo.paused || !heroVideo.controls) return;
+        const rect = heroVideo.getBoundingClientRect();
+        const controlBarHeight = window.innerWidth < 768 ? 72 : 68;
+        if (e.clientY < rect.bottom - controlBarHeight) {
+          e.preventDefault();
+          e.stopPropagation();
+          suppressResumeUntil = Date.now() + 200;
+          hidePausedControls();
+        } else {
+          scheduleHidePausedControls(2500);
+        }
+      },
+      true
+    );
 
-    heroVideo.addEventListener('playing', () => setPlayingUi(true));
-    heroVideo.addEventListener('pause', () => {
-      if (!heroVideo.seeking) {
-        setPlayingUi(false);
+    // Click anywhere away from the video player while paused -> hide controls and show centre Play button
+    document.addEventListener('click', (e) => {
+      if (heroVideo.paused && heroVideo.controls && heroStage && !heroStage.contains(e.target)) {
+        hidePausedControls();
       }
     });
-    heroVideo.addEventListener('ended', () => {
+
+    heroVideo.addEventListener('seeking', clearHideTimer);
+    heroVideo.addEventListener('seeked', () => {
+      if (heroVideo.paused) {
+        scheduleHidePausedControls(2500);
+      }
+    });
+
+    heroVideo.addEventListener('play', () => {
+      if (Date.now() < suppressResumeUntil) {
+        heroVideo.pause();
+        hidePausedControls();
+        return;
+      }
+      clearHideTimer();
       heroVideo.controls = true;
-      setPlayingUi(false);
+      setOverlayHidden(true);
+    });
+
+    heroVideo.addEventListener('playing', () => {
+      clearHideTimer();
+      setOverlayHidden(true);
+    });
+
+    heroVideo.addEventListener('pause', () => {
+      if (!heroVideo.seeking && !heroVideo.ended) {
+        heroVideo.controls = true;
+        setOverlayHidden(true);
+        scheduleHidePausedControls(2500);
+      }
+    });
+
+    heroVideo.addEventListener('ended', () => {
+      hidePausedControls();
     });
 
     document.addEventListener('visibilitychange', () => {
