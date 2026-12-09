@@ -113,8 +113,9 @@ document.addEventListener('DOMContentLoaded', () => {
     observeElements.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. Hero Video Single Centred Play/Pause Toggle (No Autoplay, Hover/Tap Reveal While Playing, Poster Reset on End)
+  // 4. Hero Video Single Centred Play/Pause Toggle (No Autoplay, School Building Poster Crossfade, Poster Reset on End)
   const heroVideo = document.getElementById('hero-bg-video');
+  const heroPosterImg = document.getElementById('hero-poster-img');
   const heroSection = document.getElementById('hero-section');
   const heroPlayOverlay = document.getElementById('hero-play-overlay');
 
@@ -122,21 +123,13 @@ document.addEventListener('DOMContentLoaded', () => {
     heroVideo.autoplay = false;
     heroVideo.loop = false;
     heroVideo.controls = false;
+    heroVideo.setAttribute('poster', 'images/school-building-hero.jpg');
     if (!heroVideo.paused) {
       heroVideo.pause();
     }
 
-    const updatePoster = () => {
-      const isMobile = window.innerWidth < 768;
-      const targetPoster = isMobile ? 'images/hero-poster-mobile.jpg' : 'images/hero-poster.jpg';
-      if (heroVideo.getAttribute('poster') !== targetPoster) {
-        heroVideo.setAttribute('poster', targetPoster);
-      }
-    };
-    updatePoster();
-    window.addEventListener('resize', updatePoster, { passive: true });
-
     let fadeOutTimer = null;
+    let posterResetTimer = null;
     let lastPlayStartAt = 0;
 
     const clearFadeTimer = () => {
@@ -144,6 +137,20 @@ document.addEventListener('DOMContentLoaded', () => {
         window.clearTimeout(fadeOutTimer);
         fadeOutTimer = null;
       }
+    };
+
+    const clearPosterResetTimer = () => {
+      if (posterResetTimer !== null) {
+        window.clearTimeout(posterResetTimer);
+        posterResetTimer = null;
+      }
+    };
+
+    const setPosterVisible = (visible) => {
+      if (heroPosterImg) {
+        heroPosterImg.classList.toggle('is-hidden-poster', !visible);
+      }
+      heroVideo.classList.toggle('is-video-active', !visible);
     };
 
     const scheduleFadeOut = (delayMs) => {
@@ -167,14 +174,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
+    setPosterVisible(true);
     syncToggleUi(false);
 
     const startUserPlayback = () => {
+      clearPosterResetTimer();
       heroVideo.muted = false;
       lastPlayStartAt = Date.now();
       const playPromise = heroVideo.play();
       const onStarted = () => {
         lastPlayStartAt = Date.now();
+        setPosterVisible(false);
         syncToggleUi(true);
         heroPlayOverlay?.classList.remove('is-hidden');
         scheduleFadeOut(1000);
@@ -184,7 +194,10 @@ document.addEventListener('DOMContentLoaded', () => {
           .then(onStarted)
           .catch(() => {
             heroVideo.muted = true;
-            heroVideo.play().then(onStarted).catch(() => syncToggleUi(false));
+            heroVideo.play().then(onStarted).catch(() => {
+              setPosterVisible(true);
+              syncToggleUi(false);
+            });
           });
       } else {
         onStarted();
@@ -253,6 +266,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     heroVideo.addEventListener('playing', () => {
+      clearPosterResetTimer();
+      setPosterVisible(false);
       syncToggleUi(true);
       if (Date.now() - lastPlayStartAt < 100) {
         lastPlayStartAt = Date.now();
@@ -266,12 +281,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // When video finishes, return cleanly to paused poster state with play icon
+    // When video finishes, fade school building image back in cleanly and restore centre play icon
     heroVideo.addEventListener('ended', () => {
       heroVideo.pause();
-      heroVideo.currentTime = 0;
-      heroVideo.load();
+      setPosterVisible(true);
       syncToggleUi(false);
+      clearPosterResetTimer();
+      posterResetTimer = window.setTimeout(() => {
+        if (heroVideo.paused) {
+          heroVideo.currentTime = 0;
+          heroVideo.load();
+        }
+        posterResetTimer = null;
+      }, 420);
     });
 
     // Pause only if currently playing when scrolling offscreen or hiding tab (never auto-play)
