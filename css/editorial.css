@@ -1,44 +1,43 @@
 /* ==========================================================================
    DNYANDEEP ENGLISH MEDIUM SCHOOL & JR. COLLEGE — MANJARI KHURD, PUNE
    BESPOKE INSTITUTIONAL DESIGN SYSTEM (ESTD. 1944)
-   Official Crest Color Palette (Strictly Preserved):
-   - Primary Institutional Umber: #4A2C22
-   - Deep Espresso Surface:       #24140D
-   - Charcoal Ink:                #1A1512
-   - Flame Orange Accent:         #E8742A
-   - Accessible Deep Amber:       #A14C03
-   - Warm Amber Gold:             #F5A940
-   - Warm Ivory Paper:            #FFF8EC
-   - Parchment Hairline:          #E6DAC8
+   Official Two-Colour Logo Brand Palette (Extracted from logo-clean.webp):
+   - Brand Colour 1 (Logo Flame Crimson-Orange): #D4442A
+   - Brand Colour 2 (Logo Saffron Gold):         #F5A940
+   Neutral White / Light-Grey / Charcoal Surfaces: #FFFFFF, #F7F7F8, #F2F2F4, #141414
+   Institutional Brown (Buttons & CTAs ONLY):    #4A2C22 (hover #361F17)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
 
 :root {
-  --primary: #4A2C22;
-  --primary-deep: #24140D;
-  --primary-soft: #633D2F;
-  --accent: #E8742A;
+  --cta-brown: #4A2C22;
+  --cta-brown-hover: #361F17;
+
+  --primary: #141414;
+  --primary-deep: #141414;
+  --primary-soft: #3F3F46;
+  --accent: #D4442A;
   --accent-light: #F5A940;
   --gold: #F5A940;
-  --gold-text: #A14C03;
-  --dark: #1A1512;
-  --surface-dark: #24140D;
-  --cream: #FFF8EC;
-  --cream-soft: #FAF3E6;
+  --gold-text: #D4442A;
+  --dark: #141414;
+  --surface-dark: #141414;
+  --cream: #F7F7F8;
+  --cream-soft: #F2F2F4;
   --white: #FFFFFF;
-  --text: #1A1512;
-  --text-muted: #54443A;
-  --text-light: #78665B;
-  --border-subtle: #E6DAC8;
-  --border-strong: #D3C1AA;
+  --text: #18181B;
+  --text-muted: #52525B;
+  --text-light: #63636B;
+  --border-subtle: #E4E4E7;
+  --border-strong: #D4D4D8;
 
-  --text-on-dark: #F3E9DD;
+  --text-on-dark: #E4E4E7;
   --text-on-dark-label: #FFFFFF;
   --link-on-dark: #F5A940;
   --link-on-dark-hover: #FFFFFF;
   --heading-on-dark: #F5A940;
-  --meta-on-dark: #D9C8B4;
+  --meta-on-dark: #A1A1AA;
 
   --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -329,7 +328,7 @@ h3.font-editorial-serif {
 }
 
 .site-header-doon.scrolled {
-  box-shadow: 0 4px 20px rgba(36, 20, 13, 0.05);
+  box-shadow: 0 4px 20px rgba(20, 20, 20, 0.06);
   border-bottom-color: var(--border-strong);
 }
 
@@ -443,7 +442,7 @@ h3.font-editorial-serif {
 
 .nav-link-doon:hover,
 .nav-link-doon.active {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .nav-link-doon:hover::after,
@@ -479,7 +478,7 @@ h3.font-editorial-serif {
   background-color: var(--white);
   border: 1px solid var(--border-subtle);
   border-top: 2px solid var(--accent);
-  box-shadow: 0 12px 30px rgba(36, 20, 13, 0.08);
+  box-shadow: 0 12px 30px rgba(20, 20, 20, 0.08);
   padding: 0.5rem 0;
   margin-top: 0.25rem;
   opacity: 0;
@@ -516,7 +515,7 @@ h3.font-editorial-serif {
 
 .nav-dropdown-item:hover {
   background-color: var(--cream);
-  color: var(--primary);
+  color: var(--accent);
   border-left-color: var(--accent);
   padding-left: 1.4rem;
 }
@@ -586,7 +585,7 @@ h3.font-editorial-serif {
   min-height: 40px !important;
   font-size: 14.5px !important;
   font-weight: 600;
-  color: rgba(243, 233, 221, 0.88) !important;
+  color: rgba(228, 228, 231, 0.88) !important;
   display: flex;
   align-items: center;
   padding: 0.25rem 0;
@@ -628,9 +627,9 @@ h3.font-editorial-serif {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--primary-deep);
+  color: var(--cta-brown);
   background: transparent;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--cta-brown);
   cursor: pointer;
   flex-shrink: 0;
   white-space: nowrap;
@@ -643,8 +642,9 @@ h3.font-editorial-serif {
 }
 
 .btn-header-menu:hover {
-  background-color: var(--cream);
-  border-color: var(--primary);
+  background-color: var(--cta-brown);
+  border-color: var(--cta-brown);
+  color: #FFFFFF;
 }
 
 section[id],
@@ -655,7 +655,7 @@ main>section:first-child {
 .doon-drawer-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(36, 20, 13, 0.98) !important;
+  background-color: rgba(20, 20, 20, 0.98) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   z-index: 100;
@@ -685,8 +685,8 @@ main>section:first-child {
   position: absolute;
   top: 1.25rem;
   right: 1.25rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: var(--cta-brown);
+  border: 1px solid var(--cta-brown);
   color: #FFFFFF;
   width: 46px;
   height: 46px;
@@ -698,9 +698,9 @@ main>section:first-child {
 }
 
 .doon-drawer-close:hover {
-  background-color: var(--accent-light);
-  color: var(--primary-deep);
-  border-color: var(--accent-light);
+  background-color: var(--cta-brown-hover);
+  color: #FFFFFF;
+  border-color: var(--cta-brown-hover);
 }
 
 .doon-drawer-inner p {
@@ -728,7 +728,7 @@ main>section:first-child {
   margin-top: 1rem;
 }
 
-/* --- Architectural Buttons (Crisp, Flat, Zero Gloss) --- */
+/* --- Architectural Buttons (Brown Exclusively Reserved for Buttons & CTAs) --- */
 .btn-doon {
   display: inline-flex;
   align-items: center;
@@ -747,51 +747,52 @@ main>section:first-child {
 
 .btn-doon-gold,
 .btn-header-apply {
-  background-color: var(--accent) !important;
+  background-color: var(--cta-brown) !important;
   color: #FFFFFF !important;
-  border-color: var(--accent) !important;
+  border-color: var(--cta-brown) !important;
 }
 
 .btn-doon-gold:hover,
 .btn-header-apply:hover {
-  background-color: var(--primary-deep) !important;
-  border-color: var(--primary-deep) !important;
+  background-color: var(--cta-brown-hover) !important;
+  border-color: var(--cta-brown-hover) !important;
   color: #FFFFFF !important;
 }
 
 .btn-doon-forest {
-  background-color: var(--primary);
+  background-color: var(--cta-brown);
   color: #FFFFFF;
-  border-color: var(--primary);
+  border-color: var(--cta-brown);
 }
 
 .btn-doon-forest:hover {
-  background-color: var(--primary-deep);
-  border-color: var(--primary-deep);
+  background-color: var(--cta-brown-hover);
+  border-color: var(--cta-brown-hover);
+  color: #FFFFFF;
 }
 
 .btn-doon-outline {
   background-color: transparent;
-  color: var(--primary-deep);
-  border-color: var(--primary);
+  color: var(--cta-brown);
+  border-color: var(--cta-brown);
 }
 
 .btn-doon-outline:hover {
-  background-color: var(--primary-deep);
-  border-color: var(--primary-deep);
+  background-color: var(--cta-brown);
+  border-color: var(--cta-brown);
   color: #FFFFFF;
 }
 
 .btn-doon-outline-white {
   background-color: transparent;
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .btn-doon-outline-white:hover {
-  background-color: #FFFFFF;
-  color: var(--primary-deep);
-  border-color: #FFFFFF;
+  background-color: var(--cta-brown);
+  color: #FFFFFF;
+  border-color: var(--cta-brown);
 }
 
 /* ==========================================================================
@@ -897,7 +898,7 @@ main>section:first-child {
   right: 0;
   top: clamp(120px, 23vh, 195px);
   height: 1px;
-  background-color: rgba(230, 218, 200, 0.7);
+  background-color: rgba(228, 228, 231, 0.85);
   pointer-events: none;
 }
 
@@ -1096,7 +1097,7 @@ main>section:first-child {
   line-height: 0.92;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  color: var(--primary);
+  color: var(--accent);
 }
 
 /* Clean Unframed Photo Canvas */
@@ -1195,7 +1196,7 @@ main>section:first-child {
 }
 
 .editorial-band-dark p {
-  color: rgba(243, 233, 221, 0.86);
+  color: rgba(228, 228, 231, 0.86);
 }
 
 .distinction-figures-list {
@@ -1296,7 +1297,7 @@ main>section:first-child {
   width: 9px;
   height: 9px;
   border-radius: 9999px;
-  background-color: rgba(74, 44, 34, 0.22);
+  background-color: rgba(20, 20, 20, 0.22);
   border: none;
   cursor: pointer;
   padding: 0;
@@ -1376,7 +1377,7 @@ main>section:first-child {
 }
 
 .page-header-editorial p {
-  color: rgba(243, 233, 221, 0.86);
+  color: rgba(228, 228, 231, 0.86);
 }
 
 /* Gallery Archive Item */
@@ -1423,22 +1424,22 @@ main>section:first-child {
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-strong);
   background-color: transparent;
-  color: var(--text-muted);
+  color: var(--cta-brown);
   transition: all 0.2s ease;
   flex-shrink: 0;
 }
 
 .blog-filter-btn:hover {
-  color: var(--primary-deep);
-  border-color: var(--border-strong);
+  color: var(--cta-brown-hover);
+  border-color: var(--cta-brown);
 }
 
 .blog-filter-btn.active {
-  background-color: var(--primary-deep) !important;
-  color: var(--text-on-dark) !important;
-  border-color: var(--primary-deep) !important;
+  background-color: var(--cta-brown) !important;
+  color: #FFFFFF !important;
+  border-color: var(--cta-brown) !important;
 }
 
 .blog-post-card {
@@ -1494,7 +1495,7 @@ main>section:first-child {
 
 .footer-nav-link {
   font-size: 0.8125rem;
-  color: #F3E9DD !important;
+  color: #E4E4E7 !important;
   display: inline-flex;
   align-items: center;
 }
@@ -1508,12 +1509,12 @@ main>section:first-child {
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.6;
-  color: #F3E9DD;
+  color: #E4E4E7;
 }
 
 .footer-contact-phone,
 .footer-contact-link {
-  color: #F3E9DD !important;
+  color: #E4E4E7 !important;
 }
 
 .footer-contact-phone {
@@ -1547,14 +1548,14 @@ main>section:first-child {
   width: 36px;
   height: 36px;
   background-color: rgba(255, 255, 255, 0.06);
-  color: #F3E9DD;
-  border: 1px solid rgba(243, 233, 221, 0.16);
+  color: #E4E4E7;
+  border: 1px solid rgba(228, 228, 231, 0.18);
 }
 
 .footer-social-icon svg {
   width: 18px;
   height: 18px;
-  color: #F3E9DD;
+  color: #E4E4E7;
 }
 
 .footer-social-icon:hover {
@@ -1572,11 +1573,11 @@ main>section:first-child {
   padding-top: 1.15rem;
   font-size: 0.75rem;
   font-weight: 500;
-  color: rgba(243, 233, 221, 0.68);
+  color: rgba(228, 228, 231, 0.72);
 }
 
 .footer-bottom-strip a {
-  color: rgba(243, 233, 221, 0.72) !important;
+  color: rgba(228, 228, 231, 0.78) !important;
 }
 
 .footer-bottom-strip a:hover {
@@ -1594,10 +1595,10 @@ main>section:first-child {
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(36, 20, 13, 0.96);
+    background: rgba(20, 20, 20, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(232, 116, 42, 0.4);
+    border-top: 1px solid rgba(212, 68, 42, 0.5);
     display: flex;
     align-items: center;
     justify-content: space-around;
@@ -1626,10 +1627,13 @@ main>section:first-child {
   }
 
   .choate-mobile-quickbar a.highlight {
-    background-color: var(--accent);
+    background-color: var(--cta-brown);
     color: #FFFFFF;
     padding: 6px 14px;
     font-weight: 600;
+  }
+  .choate-mobile-quickbar a.highlight:hover {
+    background-color: var(--cta-brown-hover);
   }
 
   .choate-mobile-quickbar a.highlight svg,
