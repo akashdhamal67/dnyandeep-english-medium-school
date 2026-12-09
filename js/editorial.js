@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     heroVideo.autoplay = false;
     heroVideo.loop = false;
     heroVideo.controls = false;
-    heroVideo.setAttribute('poster', 'images/school-building-hero.jpg');
+    heroVideo.setAttribute('poster', 'images/premises-sports-ground.webp');
     if (!heroVideo.paused) {
       heroVideo.pause();
     }

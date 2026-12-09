@@ -58,7 +58,7 @@ function initPreloader() {
   const criticalUrls = [
     'images/logo.png',
     'images/logo-preloader.webp',
-    'images/school-building-hero.jpg'
+    'images/premises-sports-ground.webp'
   ];
 
   let loadedAssets = 0;

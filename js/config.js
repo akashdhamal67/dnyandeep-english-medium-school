@@ -11,8 +11,8 @@ const IMAGES = {
   FAVICON: "favicon.png",
 
   // Hero Section
-  HERO_POSTER: "images/school-building-hero.jpg",
-  HERO_POSTER_640: "images/school-building-hero.jpg",
+  HERO_POSTER: "images/premises-sports-ground.webp",
+  HERO_POSTER_640: "images/premises-sports-ground.webp",
   HERO_SCENE: "images/hero-illustration.webp",
   HERO_SCENE_ALT: "Dnyandeep English School Academic Campus Illustration",
 
@@ -118,7 +118,7 @@ const SCHOOL_MEDIA_CONFIG = {
   HERO_VIDEO: true,
   HERO_VIDEO_SRC: "videos/hero.mp4",
   HERO_VIDEO_MOBILE_SRC: "videos/hero-mobile.mp4",
-  HERO_VIDEO_POSTER: "images/school-building-hero.jpg",
+  HERO_VIDEO_POSTER: "images/premises-sports-ground.webp",
 
   // Images mapping
   ...IMAGES
