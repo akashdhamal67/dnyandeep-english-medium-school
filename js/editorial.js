@@ -445,10 +445,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 8. Footer Active Page Link Highlight
-  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  const currentPageKey = (window.location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '') || 'index';
   document.querySelectorAll('.doon-footer .footer-nav-link').forEach((link) => {
     const href = link.getAttribute('href');
-    if (href && href === currentFile) {
+    if (!href || href.startsWith('http') || href.startsWith('#')) return;
+    const linkKey = href.split('#')[0].split('?')[0].replace(/\.html$/i, '') || 'index';
+    if (linkKey === currentPageKey) {
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
     }

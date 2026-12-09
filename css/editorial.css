@@ -1748,12 +1748,14 @@ main>section:first-child {
 
 .footer-office-hours {
   color: #2A1710 !important;
+  font-size: 0.875rem !important;
   font-weight: 500;
 }
 
 .footer-contact-phone,
 .footer-contact-link {
   color: #2A1710 !important;
+  font-size: 0.875rem;
   font-weight: 500;
   text-underline-offset: 3px;
 }
