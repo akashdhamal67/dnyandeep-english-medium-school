@@ -24,6 +24,7 @@
   --dark: #18181B;
   --surface-dark: #24140D;
   --cream: #F7F7F8;
+  --banner-bg: #F7F7F8;
   --cream-soft: #F4F4F2;
   --white: #FFFFFF;
   --text: #18181B;
@@ -1537,29 +1538,50 @@ main>section:first-child {
   color: var(--gold-text);
 }
 
-/* Subpage Headers (Light Paper & Deep Espresso Variants) */
-.page-header-light {
-  background-color: var(--cream);
-  border-bottom: 1px solid var(--border-subtle);
+/* Subpage Headers (Unified Light Banner Across All Inner Pages — Single Source of Truth) */
+.page-header-light,
+.page-header-editorial {
+  background-color: var(--banner-bg);
+  color: var(--primary-deep);
+  border-bottom: 1px solid #E5E5E0;
   padding-top: clamp(2.75rem, 5vw, 4.5rem);
   padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
 }
 
 .page-header-editorial {
-  background-color: var(--surface-dark);
-  color: #FFFFFF;
-  border-bottom: 1px solid var(--primary);
-  padding-top: clamp(2.75rem, 5vw, 4.5rem);
   padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
 }
 
+.page-header-light h1,
+.page-header-light .hero-display-doon,
 .page-header-editorial h1,
 .page-header-editorial .hero-display-doon {
-  color: #FFFFFF;
+  color: var(--primary-deep);
 }
 
+.page-header-light .lead-p-doon,
+.page-header-editorial .lead-p-doon,
 .page-header-editorial p {
-  color: rgba(255, 255, 255, 0.88);
+  color: #5A4A42;
+}
+
+.page-header-breadcrumb {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.page-header-breadcrumb a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.page-header-breadcrumb a:hover {
+  color: var(--primary-deep);
+}
+
+.page-header-breadcrumb-current {
+  color: var(--primary-deep);
+  font-weight: 700;
 }
 
 /* Gallery Archive Item */
