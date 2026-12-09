@@ -37,7 +37,7 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="css/editorial.css?v=80">
+  <link rel="stylesheet" href="css/editorial.css?v=83">
 </head>
 
 <body class="home-page bg-[#F7F7F8] text-[#18181B]">
@@ -218,7 +218,7 @@
 
     <!-- ==========================================
          HERO: FULL-SCREEN CINEMA PRESENTATION
-         Paused poster on load + centred play button + bottom-left copy + bottom-right controls
+         Paused poster on load + centred play/pause toggle + bottom-left copy + bottom-right legacy cue
          ========================================== -->
     <section class="hero-editorial-section" id="hero-section">
 
@@ -233,11 +233,14 @@
       <div class="hero-video-overlay" aria-hidden="true"></div>
 
       <div class="hero-play-slot">
-        <button id="hero-play-overlay" type="button" class="hero-center-play-btn"
-          aria-label="Play campus opening ceremony video">
+        <button id="hero-play-overlay" type="button" class="hero-center-play-btn" aria-label="Play video">
           <span class="hero-center-play-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <svg class="hero-icon-play" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
               <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+            <svg class="hero-icon-pause" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
             </svg>
           </span>
         </button>
@@ -272,17 +275,10 @@
 
             <div class="hero-overlay-right">
               <span class="hero-film-caption-line">Campus Film &middot; Opening Ceremony</span>
-              <div class="hero-film-controls">
-                <button id="hero-video-toggle" type="button" class="hero-video-toggle-minimal"
-                  aria-label="Play campus video">
-                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
-                  <span id="hero-video-toggle-label">Play</span>
-                </button>
-                <a href="#heritage" class="hero-scroll-cue">
-                  <span>1944 Legacy</span>
-                  <i data-lucide="arrow-down" class="w-3.5 h-3.5 hero-arrow-bounce"></i>
-                </a>
-              </div>
+              <a href="#heritage" class="hero-scroll-cue">
+                <span>1944 Legacy</span>
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5 hero-arrow-bounce"></i>
+              </a>
             </div>
 
           </div>
@@ -1062,7 +1058,7 @@
     </a>
   </nav>
 
-  <script src="js/editorial.js?v=66"></script>
+  <script src="js/editorial.js?v=67"></script>
   <script>
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       lucide.createIcons();

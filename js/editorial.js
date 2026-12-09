@@ -113,12 +113,10 @@ document.addEventListener('DOMContentLoaded', () => {
     observeElements.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. Hero Video User-Controlled Click-to-Play (No Autoplay, Poster Reset on End)
+  // 4. Hero Video Single Centred Play/Pause Toggle (No Autoplay, Hover/Tap Reveal While Playing, Poster Reset on End)
   const heroVideo = document.getElementById('hero-bg-video');
   const heroSection = document.getElementById('hero-section');
   const heroPlayOverlay = document.getElementById('hero-play-overlay');
-  const heroToggleBtn = document.getElementById('hero-video-toggle');
-  const heroToggleLabel = document.getElementById('hero-video-toggle-label');
 
   if (heroVideo) {
     heroVideo.autoplay = false;
@@ -138,40 +136,58 @@ document.addEventListener('DOMContentLoaded', () => {
     updatePoster();
     window.addEventListener('resize', updatePoster, { passive: true });
 
-    const syncPlaybackUi = (playing) => {
-      if (heroPlayOverlay) {
-        heroPlayOverlay.classList.toggle('is-hidden', playing);
-      }
-      if (heroToggleBtn && heroToggleLabel) {
-        heroToggleLabel.textContent = playing ? 'Pause' : 'Play';
-        heroToggleBtn.setAttribute('aria-label', playing ? 'Pause campus video' : 'Play campus video');
-        const existingIcon = heroToggleBtn.querySelector('svg, [data-lucide]');
-        if (existingIcon) {
-          const iconNode = document.createElement('i');
-          iconNode.setAttribute('data-lucide', playing ? 'pause' : 'play');
-          iconNode.className = 'w-3.5 h-3.5';
-          existingIcon.replaceWith(iconNode);
-          if (window.lucide && typeof window.lucide.createIcons === 'function') {
-            window.lucide.createIcons();
-          }
-        }
+    let fadeOutTimer = null;
+    let lastPlayStartAt = 0;
+
+    const clearFadeTimer = () => {
+      if (fadeOutTimer !== null) {
+        window.clearTimeout(fadeOutTimer);
+        fadeOutTimer = null;
       }
     };
 
-    syncPlaybackUi(false);
+    const scheduleFadeOut = (delayMs) => {
+      clearFadeTimer();
+      if (!heroPlayOverlay || heroVideo.paused) return;
+      fadeOutTimer = window.setTimeout(() => {
+        if (!heroVideo.paused && heroPlayOverlay) {
+          heroPlayOverlay.classList.add('is-hidden');
+        }
+        fadeOutTimer = null;
+      }, delayMs);
+    };
+
+    const syncToggleUi = (playing) => {
+      if (!heroPlayOverlay) return;
+      heroPlayOverlay.classList.toggle('is-playing', playing);
+      heroPlayOverlay.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+      if (!playing) {
+        clearFadeTimer();
+        heroPlayOverlay.classList.remove('is-hidden');
+      }
+    };
+
+    syncToggleUi(false);
 
     const startUserPlayback = () => {
       heroVideo.muted = false;
+      lastPlayStartAt = Date.now();
       const playPromise = heroVideo.play();
+      const onStarted = () => {
+        lastPlayStartAt = Date.now();
+        syncToggleUi(true);
+        heroPlayOverlay?.classList.remove('is-hidden');
+        scheduleFadeOut(1000);
+      };
       if (playPromise !== undefined) {
         playPromise
-          .then(() => syncPlaybackUi(true))
+          .then(onStarted)
           .catch(() => {
             heroVideo.muted = true;
-            heroVideo.play().then(() => syncPlaybackUi(true)).catch(() => syncPlaybackUi(false));
+            heroVideo.play().then(onStarted).catch(() => syncToggleUi(false));
           });
       } else {
-        syncPlaybackUi(true);
+        onStarted();
       }
     };
 
@@ -180,31 +196,82 @@ document.addEventListener('DOMContentLoaded', () => {
         startUserPlayback();
       } else {
         heroVideo.pause();
-        syncPlaybackUi(false);
+        syncToggleUi(false);
       }
     };
 
     if (heroPlayOverlay) {
-      heroPlayOverlay.addEventListener('click', startUserPlayback);
+      heroPlayOverlay.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleUserPlayback();
+      });
+
+      heroPlayOverlay.addEventListener('focus', () => {
+        clearFadeTimer();
+        heroPlayOverlay.classList.remove('is-hidden');
+      });
+
+      heroPlayOverlay.addEventListener('mouseenter', () => {
+        if (!heroVideo.paused && Date.now() - lastPlayStartAt > 350) {
+          clearFadeTimer();
+          heroPlayOverlay.classList.remove('is-hidden');
+        }
+      });
+
+      heroPlayOverlay.addEventListener('mouseleave', () => {
+        if (!heroVideo.paused) {
+          scheduleFadeOut(1000);
+        }
+      });
     }
 
-    if (heroToggleBtn) {
-      heroToggleBtn.addEventListener('click', toggleUserPlayback);
+    if (heroSection && heroPlayOverlay) {
+      const revealWhilePlaying = () => {
+        if (heroVideo.paused) return;
+        if (Date.now() - lastPlayStartAt < 350) return;
+        heroPlayOverlay.classList.remove('is-hidden');
+        scheduleFadeOut(2500);
+      };
+
+      heroSection.addEventListener('mouseenter', revealWhilePlaying);
+      heroSection.addEventListener('mousemove', revealWhilePlaying, { passive: true });
+
+      heroSection.addEventListener('mouseleave', () => {
+        if (!heroVideo.paused) {
+          clearFadeTimer();
+          heroPlayOverlay.classList.add('is-hidden');
+        }
+      });
+
+      // Tapping anywhere on the hero surface on mobile (outside links/CTA/button) reveals the pause button
+      heroSection.addEventListener('click', (e) => {
+        if (heroVideo.paused) return;
+        if (e.target.closest('a, button')) return;
+        heroPlayOverlay.classList.remove('is-hidden');
+        scheduleFadeOut(2500);
+      });
     }
 
-    heroVideo.addEventListener('playing', () => syncPlaybackUi(true));
-    heroVideo.addEventListener('pause', () => {
-      if (!heroVideo.seeking) {
-        syncPlaybackUi(false);
+    heroVideo.addEventListener('playing', () => {
+      syncToggleUi(true);
+      if (Date.now() - lastPlayStartAt < 100) {
+        lastPlayStartAt = Date.now();
+        scheduleFadeOut(1000);
       }
     });
 
-    // When video finishes, return cleanly to paused poster state with centre Play button
+    heroVideo.addEventListener('pause', () => {
+      if (!heroVideo.seeking) {
+        syncToggleUi(false);
+      }
+    });
+
+    // When video finishes, return cleanly to paused poster state with play icon
     heroVideo.addEventListener('ended', () => {
       heroVideo.pause();
       heroVideo.currentTime = 0;
       heroVideo.load();
-      syncPlaybackUi(false);
+      syncToggleUi(false);
     });
 
     // Pause only if currently playing when scrolling offscreen or hiding tab (never auto-play)
