@@ -113,7 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
     observeElements.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. Hero Video Single Centred Play/Pause Toggle (No Autoplay, School Building Poster Crossfade, Poster Reset on End)
+  // 4. Hero Video Event-Driven Poster & Single Centred Play/Pause Toggle
+  // Aerial campus photo stays visible whenever video is paused or ended, fading out only while playing
   const heroVideo = document.getElementById('hero-bg-video');
   const heroPosterImg = document.getElementById('hero-poster-img');
   const heroSection = document.getElementById('hero-section');
@@ -129,7 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let fadeOutTimer = null;
-    let posterResetTimer = null;
     let lastPlayStartAt = 0;
 
     const clearFadeTimer = () => {
@@ -139,77 +139,52 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    const clearPosterResetTimer = () => {
-      if (posterResetTimer !== null) {
-        window.clearTimeout(posterResetTimer);
-        posterResetTimer = null;
-      }
-    };
-
-    const setPosterVisible = (visible) => {
-      if (heroPosterImg) {
-        heroPosterImg.classList.toggle('is-hidden-poster', !visible);
-      }
-      heroVideo.classList.toggle('is-video-active', !visible);
-    };
-
     const scheduleFadeOut = (delayMs) => {
       clearFadeTimer();
-      if (!heroPlayOverlay || heroVideo.paused) return;
+      if (!heroPlayOverlay || heroVideo.paused || heroVideo.ended) return;
       fadeOutTimer = window.setTimeout(() => {
-        if (!heroVideo.paused && heroPlayOverlay) {
+        if (!heroVideo.paused && !heroVideo.ended && heroPlayOverlay) {
           heroPlayOverlay.classList.add('is-hidden');
         }
         fadeOutTimer = null;
       }, delayMs);
     };
 
-    const syncToggleUi = (playing) => {
-      if (!heroPlayOverlay) return;
-      heroPlayOverlay.classList.toggle('is-playing', playing);
-      heroPlayOverlay.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
-      if (!playing) {
-        clearFadeTimer();
-        heroPlayOverlay.classList.remove('is-hidden');
+    // Single source of truth driven by <video> events (play, playing, pause, ended)
+    const syncHeroMediaUi = () => {
+      const isPlaying = !heroVideo.paused && !heroVideo.ended;
+      if (heroPosterImg) {
+        heroPosterImg.classList.toggle('is-hidden-poster', isPlaying);
+      }
+      if (heroPlayOverlay) {
+        heroPlayOverlay.classList.toggle('is-playing', isPlaying);
+        heroPlayOverlay.setAttribute('aria-label', isPlaying ? 'Pause video' : 'Play video');
+        if (!isPlaying) {
+          clearFadeTimer();
+          heroPlayOverlay.classList.remove('is-hidden');
+        }
       }
     };
 
-    setPosterVisible(true);
-    syncToggleUi(false);
+    syncHeroMediaUi();
 
     const startUserPlayback = () => {
-      clearPosterResetTimer();
       heroVideo.muted = false;
       lastPlayStartAt = Date.now();
       const playPromise = heroVideo.play();
-      const onStarted = () => {
-        lastPlayStartAt = Date.now();
-        setPosterVisible(false);
-        syncToggleUi(true);
-        heroPlayOverlay?.classList.remove('is-hidden');
-        scheduleFadeOut(1000);
-      };
       if (playPromise !== undefined) {
-        playPromise
-          .then(onStarted)
-          .catch(() => {
-            heroVideo.muted = true;
-            heroVideo.play().then(onStarted).catch(() => {
-              setPosterVisible(true);
-              syncToggleUi(false);
-            });
-          });
-      } else {
-        onStarted();
+        playPromise.catch(() => {
+          heroVideo.muted = true;
+          heroVideo.play().catch(() => syncHeroMediaUi());
+        });
       }
     };
 
     const toggleUserPlayback = () => {
-      if (heroVideo.paused) {
+      if (heroVideo.paused || heroVideo.ended) {
         startUserPlayback();
       } else {
         heroVideo.pause();
-        syncToggleUi(false);
       }
     };
 
@@ -225,14 +200,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       heroPlayOverlay.addEventListener('mouseenter', () => {
-        if (!heroVideo.paused && Date.now() - lastPlayStartAt > 350) {
+        if (!heroVideo.paused && !heroVideo.ended && Date.now() - lastPlayStartAt > 350) {
           clearFadeTimer();
           heroPlayOverlay.classList.remove('is-hidden');
         }
       });
 
       heroPlayOverlay.addEventListener('mouseleave', () => {
-        if (!heroVideo.paused) {
+        if (!heroVideo.paused && !heroVideo.ended) {
           scheduleFadeOut(1000);
         }
       });
@@ -240,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (heroSection && heroPlayOverlay) {
       const revealWhilePlaying = () => {
-        if (heroVideo.paused) return;
+        if (heroVideo.paused || heroVideo.ended) return;
         if (Date.now() - lastPlayStartAt < 350) return;
         heroPlayOverlay.classList.remove('is-hidden');
         scheduleFadeOut(2500);
@@ -250,67 +225,58 @@ document.addEventListener('DOMContentLoaded', () => {
       heroSection.addEventListener('mousemove', revealWhilePlaying, { passive: true });
 
       heroSection.addEventListener('mouseleave', () => {
-        if (!heroVideo.paused) {
+        if (!heroVideo.paused && !heroVideo.ended) {
           clearFadeTimer();
           heroPlayOverlay.classList.add('is-hidden');
         }
       });
 
-      // Tapping anywhere on the hero surface on mobile (outside links/CTA/button) reveals the pause button
+      // Clicking/tapping empty hero surface while playing reveals pause icon if hidden, or pauses if visible
       heroSection.addEventListener('click', (e) => {
-        if (heroVideo.paused) return;
+        if (heroVideo.paused || heroVideo.ended) return;
         if (e.target.closest('a, button')) return;
-        heroPlayOverlay.classList.remove('is-hidden');
-        scheduleFadeOut(2500);
+        if (heroPlayOverlay.classList.contains('is-hidden')) {
+          heroPlayOverlay.classList.remove('is-hidden');
+          scheduleFadeOut(2500);
+        } else {
+          heroVideo.pause();
+        }
       });
     }
 
+    const handleVideoPlay = () => {
+      lastPlayStartAt = Date.now();
+      syncHeroMediaUi();
+      heroPlayOverlay?.classList.remove('is-hidden');
+      scheduleFadeOut(1000);
+    };
+
+    heroVideo.addEventListener('play', handleVideoPlay);
     heroVideo.addEventListener('playing', () => {
-      clearPosterResetTimer();
-      setPosterVisible(false);
-      syncToggleUi(true);
-      if (Date.now() - lastPlayStartAt < 100) {
-        lastPlayStartAt = Date.now();
+      syncHeroMediaUi();
+      if (fadeOutTimer === null && !heroPlayOverlay?.classList.contains('is-hidden')) {
         scheduleFadeOut(1000);
       }
     });
+    heroVideo.addEventListener('pause', syncHeroMediaUi);
+    heroVideo.addEventListener('ended', syncHeroMediaUi);
 
-    heroVideo.addEventListener('pause', () => {
-      if (!heroVideo.seeking) {
-        syncToggleUi(false);
-      }
-    });
-
-    // When video finishes, fade school building image back in cleanly and restore centre play icon
-    heroVideo.addEventListener('ended', () => {
-      heroVideo.pause();
-      setPosterVisible(true);
-      syncToggleUi(false);
-      clearPosterResetTimer();
-      posterResetTimer = window.setTimeout(() => {
-        if (heroVideo.paused) {
-          heroVideo.currentTime = 0;
-          heroVideo.load();
-        }
-        posterResetTimer = null;
-      }, 420);
-    });
-
-    // Pause only if currently playing when scrolling offscreen or hiding tab (never auto-play)
+    // Pause when < 40% of hero is visible on scroll; "pause" event automatically fades aerial photo back in
     if ('IntersectionObserver' in window && heroSection) {
       const heroObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting && !heroVideo.paused) {
+            if ((entry.intersectionRatio < 0.4 || !entry.isIntersecting) && !heroVideo.paused) {
               heroVideo.pause();
             }
           });
         },
-        { threshold: 0.08 }
+        { threshold: [0, 0.4] }
       );
       heroObserver.observe(heroSection);
     }
 
+    // Pause when browser tab becomes hidden; "pause" event shows aerial photo + play button on return
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && !heroVideo.paused) {
         heroVideo.pause();
